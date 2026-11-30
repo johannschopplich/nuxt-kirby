@@ -16,8 +16,8 @@ export default defineNuxtConfig({
   kirby: {
     // Enable token-based authentication for the Kirby Headless plugin,
     // which includes a custom KQL endpoint `api/kql`
-    auth: 'bearer'
-  }
+    auth: 'bearer',
+  },
 })
 ```
 
@@ -72,11 +72,13 @@ Nuxt Kirby uses basic authentication by default, so you do not need to set the `
 **Check your Kirby setup**:
 
 For **bearer token** authentication:
+
 - Ensure the [Kirby Headless plugin](https://kirby.tools/docs/headless/getting-started/) is installed
 - Verify the token matches in both applications
 - Confirm the endpoint is `api/kql`, not `api/query`
 
 For **basic authentication**:
+
 - Ensure `basicAuth` is enabled in Kirby's `config.php`
 - Confirm the endpoint is `api/query`, not `api/kql`
 - Verify username and password are correct

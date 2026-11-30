@@ -9,7 +9,7 @@ export default defineNuxtConfig({
 
   kirby: {
     // ... Your options here
-  }
+  },
 })
 ```
 
@@ -99,18 +99,18 @@ export default defineNuxtConfig({
     allowedRoutes: [
       {
         path: '**',
-        methods: ['GET', 'HEAD']
+        methods: ['GET', 'HEAD'],
       },
       {
         path: 'api/kql',
-        methods: ['POST']
+        methods: ['POST'],
       },
       {
         path: 'api/pages/*/children',
-        methods: ['POST']
-      }
-    ]
-  }
+        methods: ['POST'],
+      },
+    ],
+  },
 })
 ```
 

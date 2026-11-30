@@ -4,11 +4,11 @@ Three caches sit between a component and Kirby, each with a different lifetime.
 
 ## Overview
 
-| Cache Type | Location | Scope | Persistence | Best For |
-|------------|----------|-------|-------------|----------|
-| [**Payload**](#payload-caching) | Nuxt payload | Per call site | Until the page has hydrated | Every server-rendered query |
-| [**Server-side**](#server-side-caching) | Server cache | All visitors | Configurable TTL | Expensive operations |
-| [**Build-time**](/guides/prefetching-kql-queries) | `#nuxt-prepare` data | Permanent | Until rebuild | Stable content |
+| Cache Type                                        | Location             | Scope         | Persistence                 | Best For                    |
+| ------------------------------------------------- | -------------------- | ------------- | --------------------------- | --------------------------- |
+| [**Payload**](#payload-caching)                   | Nuxt payload         | Per call site | Until the page has hydrated | Every server-rendered query |
+| [**Server-side**](#server-side-caching)           | Server cache         | All visitors  | Configurable TTL            | Expensive operations        |
+| [**Build-time**](/guides/prefetching-kql-queries) | `#nuxt-prepare` data | Permanent     | Until rebuild               | Stable content              |
 
 ## Payload Caching
 
@@ -21,7 +21,7 @@ import type { KirbyQueryRequest } from 'kirby-types'
 
 const siteQuery = {
   query: 'site',
-  select: ['title']
+  select: ['title'],
 } satisfies KirbyQueryRequest
 
 const { data: site } = await useAsyncData('site', () => $kql(siteQuery))
@@ -60,8 +60,8 @@ export default defineNuxtConfig({
       // Number of seconds to cache the data response
       // @default 1
       maxAge: 60 * 60 * 24 * 7, // 7 days
-    }
-  }
+    },
+  },
 })
 ```
 
@@ -83,7 +83,7 @@ export default defineNuxtConfig({
       // Number of seconds to cache the data response
       // @default 1
       maxAge: 60 * 60 * 24 * 7, // 7 days
-    }
+    },
   },
 
   nitro: {
@@ -92,8 +92,8 @@ export default defineNuxtConfig({
         // https://unstorage.unjs.io/drivers/cloudflare
         driver: 'cloudflareKVBinding',
         // Make sure to link the namespace in your worker settings
-        binding: 'KV_BINDING'
-      }
+        binding: 'KV_BINDING',
+      },
     },
     // Make sure to define a fallback storage mountpoint for local development,
     // since the Cloudflare KV binding is not available locally
@@ -103,7 +103,7 @@ export default defineNuxtConfig({
         base: '.data',
       },
     },
-  }
+  },
 })
 ```
 

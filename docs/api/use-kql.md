@@ -10,16 +10,14 @@ A response fetched during SSR is read from the payload while the page hydrates, 
 <script setup lang="ts">
 const { data, refresh, error, status, clear } = await useKql({
   query: 'site',
-  select: ['title', 'children']
+  select: ['title', 'children'],
 })
 </script>
 
 <template>
   <div>
     <h1>{{ data?.result?.title }}</h1>
-    <button @click="refresh()">
-      Refresh
-    </button>
+    <button @click="refresh()">Refresh</button>
   </div>
 </template>
 ```
@@ -36,7 +34,7 @@ function useKql<
   DefaultT = undefined,
 >(
   query: MaybeRefOrGetter<ReqT>,
-  opts?: UseKqlOptions<ResT, DataT, PickKeys, DefaultT>
+  opts?: UseKqlOptions<ResT, DataT, PickKeys, DefaultT>,
 ): AsyncData<PickFrom<DataT, PickKeys> | DefaultT, NuxtError<ErrorT> | undefined>
 ```
 

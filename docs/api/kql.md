@@ -6,26 +6,28 @@ Sends a KQL query and returns the response. Each call sends a request – throug
 
 ```vue
 <script setup lang="ts">
-const { data } = await useAsyncData('site', () => $kql(
-  {
-    query: 'site',
-    select: ['title', 'children']
-  },
-  {
-    async onRequest({ request }) {
-      console.log(request)
+const { data } = await useAsyncData('site', () =>
+  $kql(
+    {
+      query: 'site',
+      select: ['title', 'children'],
     },
-    async onResponse({ response }) {
-      console.log(response)
+    {
+      async onRequest({ request }) {
+        console.log(request)
+      },
+      async onResponse({ response }) {
+        console.log(response)
+      },
+      async onRequestError({ error }) {
+        console.log(error)
+      },
+      async onResponseError({ error }) {
+        console.log(error)
+      },
     },
-    async onRequestError({ error }) {
-      console.log(error)
-    },
-    async onResponseError({ error }) {
-      console.log(error)
-    }
-  }
-))
+  ),
+)
 </script>
 
 <template>
@@ -40,7 +42,7 @@ const { data } = await useAsyncData('site', () => $kql(
 ```ts
 function $kql<T extends KirbyQueryResponse<any, boolean> = KirbyQueryResponse>(
   query: KirbyQueryRequest,
-  opts: KqlOptions = {}
+  opts: KqlOptions = {},
 ): Promise<T>
 ```
 

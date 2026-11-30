@@ -6,30 +6,27 @@ const REMOVED_OPTIONS: Record<string, string> = {
 }
 
 const REMOVED_SERVER_OPTIONS: Record<string, string> = {
-  verboseErrors: 'The server proxy passes Kirby\'s answer to a failed request on as it is, and no longer logs the request.',
+  verboseErrors:
+    "The server proxy passes Kirby's answer to a failed request on as it is, and no longer logs the request.",
 }
 
 /** The variables 4.x read at build time, each with the option it filled and the variable Nuxt reads at runtime. */
-const RENAMED_VARIABLES: [oldName: string, newName: string, hasValue: (options: UnvalidatedOptions) => boolean][] = [
-  [
-    'KIRBY_BASE_URL',
-    'NUXT_KIRBY_URL',
-    options => Boolean(options.url),
-  ],
-  [
-    'KIRBY_API_TOKEN',
-    'NUXT_KIRBY_TOKEN',
-    options => Boolean(options.token),
-  ],
+const RENAMED_VARIABLES: [
+  oldName: string,
+  newName: string,
+  hasValue: (options: UnvalidatedOptions) => boolean,
+][] = [
+  ['KIRBY_BASE_URL', 'NUXT_KIRBY_URL', (options) => Boolean(options.url)],
+  ['KIRBY_API_TOKEN', 'NUXT_KIRBY_TOKEN', (options) => Boolean(options.token)],
   [
     'KIRBY_API_USERNAME',
     'NUXT_KIRBY_CREDENTIALS_USERNAME',
-    options => Boolean(options.credentials?.username),
+    (options) => Boolean(options.credentials?.username),
   ],
   [
     'KIRBY_API_PASSWORD',
     'NUXT_KIRBY_CREDENTIALS_PASSWORD',
-    options => Boolean(options.credentials?.password),
+    (options) => Boolean(options.credentials?.password),
   ],
 ]
 
@@ -40,7 +37,7 @@ interface UnvalidatedOptions {
   url?: string
   auth?: string
   token?: string
-  credentials?: { username?: string, password?: string }
+  credentials?: { username?: string; password?: string }
   client?: boolean
   forwardCookies?: boolean
   allowedRoutes?: unknown
@@ -63,28 +60,40 @@ export function assertValidOptions(input: object, env: Record<string, string | u
 
   for (const [oldName, newName, hasValue] of RENAMED_VARIABLES) {
     if (env[oldName] && !env[newName] && !hasValue(options))
-      optionErrors.push(`The \`${oldName}\` environment variable is no longer read. Rename it to \`${newName}\`.`)
+      optionErrors.push(
+        `The \`${oldName}\` environment variable is no longer read. Rename it to \`${newName}\`.`,
+      )
   }
 
   if (!(AUTH_METHODS as readonly string[]).includes(options.auth!))
-    optionErrors.push(`The \`auth\` option is \`${JSON.stringify(options.auth)}\`. Set it to ${new Intl.ListFormat('en', { type: 'disjunction' }).format(AUTH_METHODS.map(method => `\`${method}\``))}.`)
+    optionErrors.push(
+      `The \`auth\` option is \`${JSON.stringify(options.auth)}\`. Set it to ${new Intl.ListFormat('en', { type: 'disjunction' }).format(AUTH_METHODS.map((method) => `\`${method}\``))}.`,
+    )
 
   if (options.client === true) {
     if (options.forwardCookies)
-      optionErrors.push('Both `client` and `forwardCookies` are set. Client mode skips the server proxy, so there is no visitor cookie to forward. Pass `credentials: \'include\'` to a request for the browser to send its own cookie for the Kirby URL.')
+      optionErrors.push(
+        "Both `client` and `forwardCookies` are set. Client mode skips the server proxy, so there is no visitor cookie to forward. Pass `credentials: 'include'` to a request for the browser to send its own cookie for the Kirby URL.",
+      )
 
     if (options.allowedRoutes)
-      optionErrors.push('Both `client` and `allowedRoutes` are set. Client mode publishes the Kirby credentials and skips the server proxy, so the allowed routes protect nothing.')
+      optionErrors.push(
+        'Both `client` and `allowedRoutes` are set. Client mode publishes the Kirby credentials and skips the server proxy, so the allowed routes protect nothing.',
+      )
 
     if (options.server?.cache)
-      optionErrors.push('Both `client` and `server.cache` are set. Client mode skips the server proxy, so no response reaches the server cache.')
+      optionErrors.push(
+        'Both `client` and `server.cache` are set. Client mode skips the server proxy, so no response reaches the server cache.',
+      )
   }
 
   if (optionErrors.length) {
-    throw new Error([
-      'Invalid Nuxt Kirby options:',
-      ...optionErrors.map(optionError => `- ${optionError}`),
-      `See the migration guide: ${MIGRATION_GUIDE_URL}`,
-    ].join('\n'))
+    throw new Error(
+      [
+        'Invalid Nuxt Kirby options:',
+        ...optionErrors.map((optionError) => `- ${optionError}`),
+        `See the migration guide: ${MIGRATION_GUIDE_URL}`,
+      ].join('\n'),
+    )
   }
 }

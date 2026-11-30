@@ -22,7 +22,7 @@ import { defineNuxtPrepareHandler } from 'nuxt-prepare/config'
 
 const siteQuery = {
   query: 'site',
-  select: ['title']
+  select: ['title'],
 } satisfies KirbyQueryRequest
 
 export default defineNuxtPrepareHandler(async () => {
@@ -30,8 +30,8 @@ export default defineNuxtPrepareHandler(async () => {
 
   return {
     data: {
-      site: site.result
-    }
+      site: site.result,
+    },
   }
 })
 
@@ -39,16 +39,15 @@ async function fetchQuery(query: KirbyQueryRequest) {
   const response = await fetch(`${process.env.NUXT_KIRBY_URL}/api/kql`, {
     method: 'POST',
     headers: {
-      'Authorization': `Bearer ${process.env.NUXT_KIRBY_TOKEN}`,
-      'Content-Type': 'application/json'
+      Authorization: `Bearer ${process.env.NUXT_KIRBY_TOKEN}`,
+      'Content-Type': 'application/json',
     },
-    body: JSON.stringify(query)
+    body: JSON.stringify(query),
   })
 
-  if (!response.ok)
-    throw new Error(`KQL query failed with status ${response.status}`)
+  if (!response.ok) throw new Error(`KQL query failed with status ${response.status}`)
 
-  return await response.json() as KirbyQueryResponse
+  return (await response.json()) as KirbyQueryResponse
 }
 ```
 

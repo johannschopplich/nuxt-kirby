@@ -14,14 +14,14 @@ const success: KirbyApiResponse<{ title: string }> = {
   code: 200,
   status: 'ok',
   result: {
-    title: 'Homepage'
-  }
+    title: 'Homepage',
+  },
 }
 
 // Error response
 const error: KirbyApiResponse = {
   code: 404,
-  status: 'error'
+  status: 'error',
   // result is undefined for errors
 }
 ```
@@ -74,20 +74,17 @@ const { data } = await useKql<KirbyQueryResponse<KirbySite>>({
       select: {
         id: true,
         title: true,
-        isListed: true
-      }
-    }
-  }
+        isListed: true,
+      },
+    },
+  },
 })
 ```
 
 **Type Declarations**
 
 ```ts
-export type KirbyQueryResponse<
-  T = any,
-  Pagination extends boolean = false,
-> = KirbyApiResponse<
+export type KirbyQueryResponse<T = any, Pagination extends boolean = false> = KirbyApiResponse<
   Pagination extends true
     ? {
         data: T

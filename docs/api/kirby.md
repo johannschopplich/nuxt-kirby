@@ -20,7 +20,8 @@ interface KirbySitemapItem {
 }
 
 const { data } = await useAsyncData('sitemap', () =>
-  $kirby<KirbyApiResponse<KirbySitemapItem[]>>('api/__sitemap__'))
+  $kirby<KirbyApiResponse<KirbySitemapItem[]>>('api/__sitemap__'),
+)
 </script>
 
 <template>
@@ -37,10 +38,7 @@ const { data } = await useAsyncData('sitemap', () =>
 ## Type Declarations
 
 ```ts
-function $kirby<T = any>(
-  path: string,
-  opts: KirbyFetchOptions = {},
-): Promise<T>
+function $kirby<T = any>(path: string, opts: KirbyFetchOptions = {}): Promise<T>
 ```
 
 <<< @/../src/runtime/types.ts#kirby-fetch-options

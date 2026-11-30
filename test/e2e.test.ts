@@ -51,8 +51,8 @@ describe('nuxt-kirby', async () => {
       await fetch('/api/__kirby__/api/site', {
         headers: {
           'x-language': 'de',
-          'cookie': 'kirby_session=visitor',
-          'authorization': 'Bearer visitor',
+          cookie: 'kirby_session=visitor',
+          authorization: 'Bearer visitor',
           'accept-language': 'fr',
           'x-custom': '1',
         },
@@ -76,7 +76,9 @@ describe('nuxt-kirby', async () => {
     it('forwards the content-type of a form body sent during SSR', async () => {
       await fetchTestResult('/tests/kirby-form')
 
-      expect(kirby.requests[0]!.headers['content-type']).toMatch(/^application\/x-www-form-urlencoded/)
+      expect(kirby.requests[0]!.headers['content-type']).toMatch(
+        /^application\/x-www-form-urlencoded/,
+      )
     })
 
     it.each([
@@ -121,7 +123,8 @@ describe('nuxt-kirby', async () => {
     it('stops the request to Kirby when the client disconnects during the upload', async () => {
       const controller = new AbortController()
       const body = new ReadableStream({
-        start: streamController => streamController.enqueue(new TextEncoder().encode('{"query":')),
+        start: (streamController) =>
+          streamController.enqueue(new TextEncoder().encode('{"query":')),
       })
       const pending = fetch('/api/__kirby__/api/kql', {
         method: 'POST',
@@ -318,6 +321,8 @@ function requestRaw(path: string) {
     request({ hostname, port, path }, (response) => {
       response.resume()
       resolve(response.statusCode)
-    }).on('error', reject).end()
+    })
+      .on('error', reject)
+      .end()
   })
 }

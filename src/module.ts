@@ -1,6 +1,20 @@
-import type { AllowedRoute, BasicCredentials, KirbyAuth, PublicKirbyConfig, ServerKirbyConfig } from './runtime/types'
+import type {
+  AllowedRoute,
+  BasicCredentials,
+  KirbyAuth,
+  PublicKirbyConfig,
+  ServerKirbyConfig,
+} from './runtime/types'
 import process from 'node:process'
-import { addImports, addServerHandler, addServerImports, addTemplate, createResolver, defineNuxtModule, resolveServerVariant } from '@nuxt/kit'
+import {
+  addImports,
+  addServerHandler,
+  addServerImports,
+  addTemplate,
+  createResolver,
+  defineNuxtModule,
+  resolveServerVariant,
+} from '@nuxt/kit'
 import { defu } from 'defu'
 import { join, relative } from 'pathe'
 import { joinURL, withLeadingSlash } from 'ufo'
@@ -194,17 +208,24 @@ export default defineNuxtModule<ModuleOptions>({
 
     assertValidOptions(options, process.env)
 
-    const kqlPath = options.kqlPath || (options.auth === 'bearer'
-      ? 'api/kql'
-      : 'api/query')
+    const kqlPath = options.kqlPath || (options.auth === 'bearer' ? 'api/kql' : 'api/query')
 
-    const isDefaultClient = options.client == null && !nuxt.options.ssr && !options.forwardCookies && !options.allowedRoutes && !options.server?.cache
+    const isDefaultClient =
+      options.client == null &&
+      !nuxt.options.ssr &&
+      !options.forwardCookies &&
+      !options.allowedRoutes &&
+      !options.server?.cache
     if (isDefaultClient)
-      logger.info('Sending requests straight to Kirby because SSR is disabled. Set `client: false` to keep them on the server proxy.')
+      logger.info(
+        'Sending requests straight to Kirby because SSR is disabled. Set `client: false` to keep them on the server proxy.',
+      )
     const client = options.client ?? isDefaultClient
 
     if (options.forwardCookies && options.server?.cache)
-      logger.warn('Both `forwardCookies` and `server.cache` are set. Cookie forwarding turns the server cache off, because one stored response is shared between all visitors.')
+      logger.warn(
+        'Both `forwardCookies` and `server.cache` are set. Cookie forwarding turns the server cache off, because one stored response is shared between all visitors.',
+      )
 
     // Nitro serves `server/api` below `apiBaseURL`, and the proxy joins it there.
     const proxyRoute = joinURL(nuxt.options.nitro.apiBaseURL || '/api', '__kirby__')
@@ -263,10 +284,11 @@ export default defineNuxtModule<ModuleOptions>({
       nuxt: memoryCacheStorage,
       nitro2: resolve('runtime/server/cache-storage.nitro2'),
     })
-    if (cacheStorage)
-      nuxt.options.alias['#nuxt-kirby-cache-storage'] = cacheStorage
+    if (cacheStorage) nuxt.options.alias['#nuxt-kirby-cache-storage'] = cacheStorage
     if (options.server!.cache && options.server!.storage && cacheStorage === memoryCacheStorage)
-      logger.warn('This server builder has no Nitro storage for `server.storage` to name, so the server cache stays in memory.')
+      logger.warn(
+        'This server builder has no Nitro storage for `server.storage` to name, so the server cache stays in memory.',
+      )
 
     addServerHandler({
       route: joinURL(proxyRoute, '**:path'),
@@ -275,54 +297,57 @@ export default defineNuxtModule<ModuleOptions>({
       },
     })
 
-    const composables = [
-      '$kirby',
-      '$kql',
-      'useKirbyData',
-      'useKql',
-    ]
+    const composables = ['$kirby', '$kql', 'useKirbyData', 'useKql']
 
-    addImports(composables.map(name => ({
-      name,
-      from: resolve(`runtime/composables/${name}`),
-    })))
+    addImports(
+      composables.map((name) => ({
+        name,
+        from: resolve(`runtime/composables/${name}`),
+      })),
+    )
 
     // Nuxt finds a composable to key by scanning the app's own directories alone.
     nuxt.options.optimization.keyedComposables.push(
-      ...['useKirbyData', 'useKql'].map(name => ({
+      ...['useKirbyData', 'useKql'].map((name) => ({
         name,
         argumentLength: 3,
         source: resolve(`runtime/composables/${name}`),
       })),
     )
 
-    addServerImports(['$kirby', '$kql'].map(name => ({
-      name,
-      from: resolve('runtime/server/imports'),
-    })))
+    addServerImports(
+      ['$kirby', '$kql'].map((name) => ({
+        name,
+        from: resolve('runtime/server/imports'),
+      })),
+    )
 
     addTemplate({
       filename: `module/${moduleName}.config.mjs`,
-      getContents: () => `
+      getContents: () =>
+        `
 export const proxyRoute = ${JSON.stringify(proxyRoute)}
 `.trimStart(),
     })
 
     addTemplate({
       filename: `module/${moduleName}.config.d.ts`,
-      getContents: () => `
+      getContents: () =>
+        `
 export declare const proxyRoute: string
 `.trimStart(),
     })
 
     nuxt.options.alias[`#${moduleName}`] = join(nuxt.options.buildDir, `module/${moduleName}`)
 
-    const importSpecifierFor = (path: string) => JSON.stringify(relative(join(nuxt.options.buildDir, 'module'), resolve(path)))
+    const importSpecifierFor = (path: string) =>
+      JSON.stringify(relative(join(nuxt.options.buildDir, 'module'), resolve(path)))
 
     addTemplate({
       filename: `module/${moduleName}.d.ts`,
       write: true,
-      getContents: () => `
+      getContents: () =>
+        `
 // Generated by ${moduleName}
 export type { AllowedRoute, KirbyFetchOptions, KqlOptions } from ${importSpecifierFor('runtime/types')}
 export type { UseKirbyDataOptions } from ${importSpecifierFor('runtime/composables/useKirbyData')}

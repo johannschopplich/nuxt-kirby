@@ -7,7 +7,7 @@
 export default defineEventHandler(async () => {
   const { result } = await $kql({
     query: 'site',
-    select: ['title']
+    select: ['title'],
   })
   return result
 })

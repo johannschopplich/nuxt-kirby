@@ -12,7 +12,7 @@ Both composables surface errors through the `error` property, as Nuxt's own [`us
 <script setup lang="ts">
 const { data, error } = await useKql({
   query: 'page("about")',
-  select: { title: true }
+  select: { title: true },
 })
 
 if (error.value) {
@@ -26,7 +26,9 @@ if (error.value) {
   <div>
     <div v-if="error">
       <h3>Error: {{ error.statusMessage }}</h3>
-      <p>{{ (error.data as { message?: string } | undefined)?.message || 'Something went wrong' }}</p>
+      <p>
+        {{ (error.data as { message?: string } | undefined)?.message || 'Something went wrong' }}
+      </p>
     </div>
 
     <div v-else-if="data?.result">
@@ -48,12 +50,11 @@ async function fetchSite() {
   try {
     const result = await $kql({
       query: 'site',
-      select: { children: true }
+      select: { children: true },
     })
 
     console.log('Site data:', result)
-  }
-  catch (error) {
+  } catch (error) {
     const _error = error as FetchError
 
     console.error('Request failed:', _error.statusMessage)
@@ -68,10 +69,10 @@ async function fetchSite() {
 
 The server proxy answers some requests itself, without passing Kirby's response on:
 
-| Status | Message | Cause |
-|--------|---------|-------|
-| 400 | `Path must stay below the base URL` | The path names a host of its own or climbs above the Kirby URL. |
-| 403 | `Route is not allowed` | The request matches none of the [`allowedRoutes`](/api/module-configuration#kirby-allowedroutes). |
-| 403 | `Cross-site requests are refused with cookie forwarding` | A cross-site page sent the request while [`forwardCookies`](/api/module-configuration#kirby-forwardcookies) is on. |
-| 500 | `Kirby URL is missing` | Neither `NUXT_KIRBY_URL` nor the `url` option is set. |
-| 502 | `Bad Gateway` | Kirby could not be reached. |
+| Status | Message                                                  | Cause                                                                                                              |
+| ------ | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| 400    | `Path must stay below the base URL`                      | The path names a host of its own or climbs above the Kirby URL.                                                    |
+| 403    | `Route is not allowed`                                   | The request matches none of the [`allowedRoutes`](/api/module-configuration#kirby-allowedroutes).                  |
+| 403    | `Cross-site requests are refused with cookie forwarding` | A cross-site page sent the request while [`forwardCookies`](/api/module-configuration#kirby-forwardcookies) is on. |
+| 500    | `Kirby URL is missing`                                   | Neither `NUXT_KIRBY_URL` nor the `url` option is set.                                                              |
+| 502    | `Bad Gateway`                                            | Kirby could not be reached.                                                                                        |

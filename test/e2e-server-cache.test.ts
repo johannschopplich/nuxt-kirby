@@ -50,7 +50,9 @@ describe('server cache', async () => {
     await fetch('/api/__kirby__/api/pages/stored')
 
     // The entry is written after the response is sent.
-    await vi.waitFor(async () => expect(await readdir(storageDir, { recursive: true })).not.toEqual([]))
+    await vi.waitFor(async () =>
+      expect(await readdir(storageDir, { recursive: true })).not.toEqual([]),
+    )
   })
 
   it('answers a repeated KQL query without reaching Kirby again', async () => {
@@ -94,10 +96,7 @@ describe('server cache', async () => {
   })
 
   it('answers concurrent identical queries with one request to Kirby', async () => {
-    await Promise.all([
-      postQuery('concurrent'),
-      postQuery('concurrent'),
-    ])
+    await Promise.all([postQuery('concurrent'), postQuery('concurrent')])
 
     expect(kirby.requests).toHaveLength(1)
   })
@@ -157,9 +156,11 @@ describe('server cache', async () => {
     expect(response.headers.has('set-cookie')).toBe(false)
     // Every answer of the stand-in sets `kirby_session`, so a stored entry would hold one.
     const storedEntries = await vi.waitFor(async () => {
-      const files = (await readdir(storageDir, { recursive: true, withFileTypes: true })).filter(entry => entry.isFile())
+      const files = (await readdir(storageDir, { recursive: true, withFileTypes: true })).filter(
+        (entry) => entry.isFile(),
+      )
       expect(files).not.toEqual([])
-      return Promise.all(files.map(file => readFile(join(file.parentPath, file.name), 'latin1')))
+      return Promise.all(files.map((file) => readFile(join(file.parentPath, file.name), 'latin1')))
     })
     expect(storedEntries.join('')).not.toContain('kirby_session')
   })

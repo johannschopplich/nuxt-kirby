@@ -9,15 +9,11 @@ import { pathOutsideBaseError } from './proxy'
 export type NitroKirbyFetchOptions = KirbyFetchOptions
 export type NitroKqlFetchOptions = KqlOptions
 
-export async function $kirby<T = any>(
-  path: string,
-  opts: NitroKirbyFetchOptions = {},
-): Promise<T> {
+export async function $kirby<T = any>(path: string, opts: NitroKirbyFetchOptions = {}): Promise<T> {
   const { headers, language, ...fetchOptions } = opts
   const kirby = useRuntimeConfig().kirby as ServerKirbyConfig
 
-  if (!isPathBelowBase(path))
-    throw pathOutsideBaseError()
+  if (!isPathBelowBase(path)) throw pathOutsideBaseError()
 
   // Joined here rather than by `$fetch`, which sends a path that names a scheme to the host it names.
   return globalThis.$fetch<T, string>(joinURL(kirby.url, path), {

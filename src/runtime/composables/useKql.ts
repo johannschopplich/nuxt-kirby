@@ -29,10 +29,14 @@ export function useKql<
 ): AsyncData<PickFrom<DataT, PickKeys> | DefaultT, NuxtError<ErrorT> | undefined> {
   const [opts = {}, autoKey] = splitAutoKey(arg1, arg2)
 
-  return _useKirbyFetch(useRuntimeConfig().public.kirby.kqlPath, {
-    ...opts,
-    method: 'POST',
-    // Nuxt hashes the body into the key, so each query gets an entry of its own and a new query refetches.
-    body: computed(() => toValue(query)),
-  } as UseFetchOptions<unknown, unknown, KeysOf<unknown>, undefined, string, 'POST'>, autoKey) as AsyncData<PickFrom<DataT, PickKeys> | DefaultT, NuxtError<ErrorT> | undefined>
+  return _useKirbyFetch(
+    useRuntimeConfig().public.kirby.kqlPath,
+    {
+      ...opts,
+      method: 'POST',
+      // Nuxt hashes the body into the key, so each query gets an entry of its own and a new query refetches.
+      body: computed(() => toValue(query)),
+    } as UseFetchOptions<unknown, unknown, KeysOf<unknown>, undefined, string, 'POST'>,
+    autoKey,
+  ) as AsyncData<PickFrom<DataT, PickKeys> | DefaultT, NuxtError<ErrorT> | undefined>
 }

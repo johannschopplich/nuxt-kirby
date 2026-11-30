@@ -50,13 +50,11 @@ function updateQuery() {
   <div>
     <h1>Send KQL Queries</h1>
     <p>The KQL query passes through the server proxy, which adds the Kirby credentials.</p>
-    <hr>
+    <hr />
     <h2>Query</h2>
     <pre>{{ JSON.stringify(query, undefined, 2) }}</pre>
     <h2>Response</h2>
     <pre>{{ JSON.stringify(data?.result, undefined, 2) }}</pre>
-    <button @click="updateQuery()">
-      Change query and refresh
-    </button>
+    <button @click="updateQuery()">Change query and refresh</button>
   </div>
 </template>

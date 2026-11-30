@@ -36,10 +36,10 @@ export default defineEventHandler(async (event) => {
     return proxy(event)
 
   const { url, routePath, headers } = resolveProxyRequest(event)
-  const isKqlQuery = withoutTrailingSlash(routePath) === withLeadingSlash(withoutTrailingSlash(kirby.kqlPath))
+  const isKqlQuery =
+    withoutTrailingSlash(routePath) === withLeadingSlash(withoutTrailingSlash(kirby.kqlPath))
 
-  if (method === 'POST' && !isKqlQuery)
-    return proxy(event)
+  if (method === 'POST' && !isKqlQuery) return proxy(event)
 
   // ocache hands its cache writes to the request's `waitUntil()`, which Nitro 2 keeps in the context.
   // Without it an edge worker is torn down before the entry reaches storage.
@@ -47,9 +47,7 @@ export default defineEventHandler(async (event) => {
   request.waitUntil ??= event.context.waitUntil as ServerRequest['waitUntil']
 
   cachedFetcher ??= createCachedFetcher(kirby)
-  const body = method === 'POST'
-    ? await event.req.text()
-    : undefined
+  const body = method === 'POST' ? await event.req.text() : undefined
   const response = await cachedFetcher(event, { method, url, headers, body }).catch((error) => {
     // ocache gives up on Kirby after its `maxResolveTime` and rejects every caller of the key.
     if (error instanceof Error && error.name === 'TimeoutError') {
@@ -63,9 +61,7 @@ export default defineEventHandler(async (event) => {
   })
 
   // A `Response` refuses any body, even an empty one, for a null-body status like 204.
-  return new Response(response.body.byteLength
-    ? response.body
-    : null, {
+  return new Response(response.body.byteLength ? response.body : null, {
     status: response.status,
     statusText: response.statusText,
     headers: toResponseHeaders(response.headers),
@@ -85,21 +81,29 @@ function createCachedFetcher(kirby: ServerKirbyConfig) {
       swr: kirby.server.swr,
       maxAge: kirby.server.maxAge,
       // The credentials are the same for every request, so they add nothing to the key.
-      getKey: (_event: RequestEvent, { method, url, headers, body }: CachedRequest) => hash([
-        method,
-        url,
-        headers['x-language'],
-        // Two spellings of one query share an entry.
-        destr(body),
-      ]),
+      getKey: (_event: RequestEvent, { method, url, headers, body }: CachedRequest) =>
+        hash([
+          method,
+          url,
+          headers['x-language'],
+          // Two spellings of one query share an entry.
+          destr(body),
+        ]),
       // A 404 or 410 is stored, so that with `swr` a page Kirby no longer has replaces the stored one.
       // Any other error would answer every visitor for as long as the entry lives.
-      validate: entry => entry.value !== undefined && (entry.value.status < 400 || entry.value.status === 404 || entry.value.status === 410),
+      validate: (entry) =>
+        entry.value !== undefined &&
+        (entry.value.status < 400 || entry.value.status === 404 || entry.value.status === 410),
     },
   )
 }
 
-async function fetchFromKirby({ method, url, headers, body }: CachedRequest): Promise<CachedResponse> {
+async function fetchFromKirby({
+  method,
+  url,
+  headers,
+  body,
+}: CachedRequest): Promise<CachedResponse> {
   try {
     const response = await fetch(url, {
       method,
@@ -115,8 +119,7 @@ async function fetchFromKirby({ method, url, headers, body }: CachedRequest): Pr
       headers: [...response.headers].filter(([name]) => !WITHHELD_RESPONSE_HEADERS.has(name)),
       body: new Uint8Array(await response.arrayBuffer()),
     }
-  }
-  catch (error) {
+  } catch (error) {
     console.error('[nuxt-kirby]', error)
     throw createError({
       status: 502,

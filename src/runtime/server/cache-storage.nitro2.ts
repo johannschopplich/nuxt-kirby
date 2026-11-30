@@ -7,9 +7,8 @@ export function useCacheStorage(): StorageInterface {
   const nitroStorage = useStorage()
 
   return createBlobStorage({
-    get: key => nitroStorage.getItemRaw(key),
-    set: (key, value, opts) => value === null
-      ? nitroStorage.removeItem(key)
-      : nitroStorage.setItemRaw(key, value, opts),
+    get: (key) => nitroStorage.getItemRaw(key),
+    set: (key, value, opts) =>
+      value === null ? nitroStorage.removeItem(key) : nitroStorage.setItemRaw(key, value, opts),
   })
 }

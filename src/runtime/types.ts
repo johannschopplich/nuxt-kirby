@@ -3,7 +3,7 @@ import type { FetchOptions } from 'ofetch'
 
 export const AUTH_METHODS = ['basic', 'bearer', 'none'] as const
 
-export type KirbyAuth = typeof AUTH_METHODS[number]
+export type KirbyAuth = (typeof AUTH_METHODS)[number]
 
 export type RequestMethod = HTTPMethod | Lowercase<HTTPMethod>
 

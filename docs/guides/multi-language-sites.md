@@ -18,10 +18,7 @@ To fetch language-specific content, pass the `language` option with your query. 
 const { locale } = useI18n()
 
 // Get the about page in the current language
-const { data } = await useKql(
-  { query: 'page("about")' },
-  { language: locale }
-)
+const { data } = await useKql({ query: 'page("about")' }, { language: locale })
 ```
 
 `language` takes a string, a ref or a getter and is part of the key, so each language gets an entry of its own, and a language switch sends the query again in the new language.
@@ -30,7 +27,7 @@ The `language` option travels as the `X-Language` header, which Kirby reads on e
 
 ```ts
 const { data } = await useKirbyData('api/__sitemap__', {
-  language: locale
+  language: locale,
 })
 ```
 
@@ -40,7 +37,7 @@ Kirby itself reads `X-Language` only for requests below `/api`. [Kirby Headless]
 
 ```ts
 const { data } = await useKirbyData('about', {
-  language: locale
+  language: locale,
 })
 ```
 
@@ -60,10 +57,7 @@ For dynamic routes like `pages/[...slug].vue`, you will need to handle both the 
 To trim the leading language code from the slug, create a utility function in `app/utils/locale.ts` to build the non-localized slug:
 
 ```ts
-export function getNonLocalizedSlug(
-  param: string | string[],
-  locales: string[] = []
-) {
+export function getNonLocalizedSlug(param: string | string[], locales: string[] = []) {
   if (Array.isArray(param)) {
     param = param.filter(Boolean)
 
@@ -93,9 +87,9 @@ const pageUri = getNonLocalizedSlug(route.params.slug ?? '', localeCodes.value)
 const { data: pageData, error: pageError } = await useKql(
   {
     query: `page("${pageUri || 'home'}")`,
-    select: { title: true }
+    select: { title: true },
   },
-  { language: locale }
+  { language: locale },
 )
 </script>
 ```
@@ -108,14 +102,10 @@ When working with translated content, you may want to handle pages that do not e
 // Handle missing content
 if (!pageData.value?.result) {
   // Load error page in current language
-  const { data } = await useKql(
-    { query: 'page("error")' },
-    { language: locale }
-  )
+  const { data } = await useKql({ query: 'page("error")' }, { language: locale })
 
   const event = useRequestEvent()
-  if (event)
-    setResponseStatus(event, 404)
+  if (event) setResponseStatus(event, 404)
 
   // Now, use `data` to render the error page
 }

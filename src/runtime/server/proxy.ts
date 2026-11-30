@@ -60,11 +60,9 @@ export default defineEventHandler(async (event) => {
       redirect: 'manual',
       signal,
     } as RequestInit)
-  }
-  catch (error) {
+  } catch (error) {
     // The client is gone, so nobody is left to answer.
-    if (signal.aborted)
-      return null
+    if (signal.aborted) return null
 
     console.error('[nuxt-kirby]', error)
     throw createError({
@@ -90,8 +88,7 @@ export function toResponseHeaders(headers: Iterable<[string, string]>) {
   const responseHeaders = new Headers()
 
   for (const [name, value] of headers) {
-    if (!WITHHELD_RESPONSE_HEADERS.has(name))
-      responseHeaders.append(name, value)
+    if (!WITHHELD_RESPONSE_HEADERS.has(name)) responseHeaders.append(name, value)
   }
 
   return responseHeaders
@@ -107,7 +104,9 @@ export function resolveProxyRequest(event: RequestEvent): ProxyRequest {
   const { path, search } = getRawTarget(event, joinURL(runtimeConfig.app.baseURL, kirby.proxyRoute))
 
   if (!kirby.url) {
-    console.error('[nuxt-kirby] The Kirby URL is missing. Set `NUXT_KIRBY_URL` or the `url` option.')
+    console.error(
+      '[nuxt-kirby] The Kirby URL is missing. Set `NUXT_KIRBY_URL` or the `url` option.',
+    )
     throw createError({
       status: 500,
       statusText: 'Kirby URL is missing',
@@ -122,13 +121,11 @@ export function resolveProxyRequest(event: RequestEvent): ProxyRequest {
     })
   }
 
-  if (!isPathBelowBase(path))
-    throw pathOutsideBaseError()
+  if (!isPathBelowBase(path)) throw pathOutsideBaseError()
 
   const url = joinURL(kirby.url, path) + search
   const routePath = resolveRoutePath(url, kirby.url)
-  if (routePath === undefined)
-    throw pathOutsideBaseError()
+  if (routePath === undefined) throw pathOutsideBaseError()
 
   if (!isAllowedRoute(kirby.allowedRoutes, routePath, event.req.method)) {
     throw createError({
@@ -142,8 +139,7 @@ export function resolveProxyRequest(event: RequestEvent): ProxyRequest {
     ? [...FORWARDED_REQUEST_HEADERS, 'cookie']
     : FORWARDED_REQUEST_HEADERS) {
     const value = getRequestHeader(event, name)
-    if (value != null)
-      headers[name] = value
+    if (value != null) headers[name] = value
   }
 
   return {

@@ -50,16 +50,11 @@ describe('runtime config', () => {
   })
 
   it.each([
-    [
-      'forwardCookies',
-      { forwardCookies: true },
-    ],
+    ['forwardCookies', { forwardCookies: true }],
     [
       'allowedRoutes',
       {
-        allowedRoutes: [
-          { path: 'api/kql' },
-        ],
+        allowedRoutes: [{ path: 'api/kql' }],
       },
     ],
     [
@@ -145,9 +140,7 @@ describe('runtime config', () => {
         kirby: { allowedRoutes },
       } as NuxtConfig['runtimeConfig'],
       kirby: {
-        allowedRoutes: [
-          { path: 'api/pages/**' },
-        ],
+        allowedRoutes: [{ path: 'api/pages/**' }],
       },
     })
 
@@ -176,6 +169,6 @@ describe('server proxy', () => {
       nitro: { apiBaseURL: '/backend' },
     })
 
-    expect(serverHandlers.map(handler => handler.route)).toContain('/backend/__kirby__/**:path')
+    expect(serverHandlers.map((handler) => handler.route)).toContain('/backend/__kirby__/**:path')
   })
 })

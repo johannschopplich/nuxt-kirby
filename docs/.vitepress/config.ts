@@ -2,19 +2,11 @@ import type { DefaultTheme } from 'vitepress'
 import UnoCSS from 'unocss/vite'
 import { defineConfig } from 'vitepress'
 import { description, version } from '../../package.json'
-import {
-  github,
-  name,
-  ogImage,
-  ogUrl,
-  releases,
-} from './meta'
+import { github, name, ogImage, ogUrl, releases } from './meta'
 
 export default defineConfig({
   vite: {
-    plugins: [
-      UnoCSS(),
-    ],
+    plugins: [UnoCSS()],
   },
 
   lang: 'en-US',
@@ -22,54 +14,18 @@ export default defineConfig({
   description,
   srcExclude: ['**/parts/*.md', 'adr/**'],
   head: [
-    [
-      'link',
-      { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' },
-    ],
-    [
-      'meta',
-      { name: 'author', content: 'Johann Schopplich' },
-    ],
-    [
-      'meta',
-      { property: 'og:type', content: 'website' },
-    ],
-    [
-      'meta',
-      { property: 'og:url', content: ogUrl },
-    ],
-    [
-      'meta',
-      { property: 'og:title', content: name },
-    ],
-    [
-      'meta',
-      { property: 'og:description', content: description },
-    ],
-    [
-      'meta',
-      { property: 'og:image', content: ogImage },
-    ],
-    [
-      'meta',
-      { name: 'twitter:title', content: name },
-    ],
-    [
-      'meta',
-      { name: 'twitter:description', content: description },
-    ],
-    [
-      'meta',
-      { name: 'twitter:image', content: ogImage },
-    ],
-    [
-      'meta',
-      { name: 'twitter:site', content: '@jschopplich' },
-    ],
-    [
-      'meta',
-      { name: 'twitter:card', content: 'summary_large_image' },
-    ],
+    ['link', { rel: 'icon', href: '/logo.svg', type: 'image/svg+xml' }],
+    ['meta', { name: 'author', content: 'Johann Schopplich' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:url', content: ogUrl }],
+    ['meta', { property: 'og:title', content: name }],
+    ['meta', { property: 'og:description', content: description }],
+    ['meta', { property: 'og:image', content: ogImage }],
+    ['meta', { name: 'twitter:title', content: name }],
+    ['meta', { name: 'twitter:description', content: description }],
+    ['meta', { name: 'twitter:image', content: ogImage }],
+    ['meta', { name: 'twitter:site', content: '@jschopplich' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
   ],
 
   lastUpdated: true,
@@ -92,9 +48,7 @@ export default defineConfig({
       '/api/': sidebarApi(),
     },
 
-    socialLinks: [
-      { icon: 'github', link: github },
-    ],
+    socialLinks: [{ icon: 'github', link: github }],
 
     footer: {
       message: 'Released under the MIT License.',

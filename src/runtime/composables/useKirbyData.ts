@@ -17,11 +17,13 @@ type ComputedOptions<T extends Record<string, any>> = {
 }
 
 /** Headers in a ref, or a plain record of them with a ref per value, both of which Nuxt unwraps and watches. */
-type MaybeRefHeaders<T> = MaybeRef<T> | (T extends Headers | readonly unknown[]
-  ? never
-  : T extends Record<string, any>
-    ? { [K in keyof T]: MaybeRef<T[K]> }
-    : never)
+type MaybeRefHeaders<T> =
+  | MaybeRef<T>
+  | (T extends Headers | readonly unknown[]
+      ? never
+      : T extends Record<string, any>
+        ? { [K in keyof T]: MaybeRef<T[K]> }
+        : never)
 
 /** Nuxt's own `useFetch` options, less those that type the request against the app's server routes or that the module decides. */
 export type AsyncDataFetchOptions<ResT, DataT, PickKeys extends KeysOf<DataT>, DefaultT> = Omit<
@@ -45,8 +47,8 @@ export type UseKirbyDataOptions<
   DataT = ResT,
   PickKeys extends KeysOf<DataT> = KeysOf<DataT>,
   DefaultT = undefined,
-> = AsyncDataFetchOptions<ResT, DataT, PickKeys, DefaultT>
-  & ComputedOptions<{
+> = AsyncDataFetchOptions<ResT, DataT, PickKeys, DefaultT> &
+  ComputedOptions<{
     method?: RequestMethod
     query?: FetchOptions['query']
     body?: FetchOptions['body']
@@ -55,7 +57,7 @@ export type UseKirbyDataOptions<
 
 // Nuxt leaves headers out of its key, so the language joins the key as a segment of its own.
 const kirbyAddon = defineUseFetchAddon<{ language?: MaybeRefOrGetter<string | undefined> }>({
-  key: options => toValue(options.language),
+  key: (options) => toValue(options.language),
   setup(options) {
     // Resolved per call, where the Nuxt instance is at hand to read the runtime config from.
     options.$fetch = createKirbyFetch() as typeof options.$fetch
@@ -67,11 +69,12 @@ export const _useKirbyFetch = createUseFetch({
   addons: [kirbyAddon],
 })
 
-export function splitAutoKey<T>(optionsOrKey: T | string | undefined, autoKey: string | undefined): [T | undefined, string | undefined] {
+export function splitAutoKey<T>(
+  optionsOrKey: T | string | undefined,
+  autoKey: string | undefined,
+): [T | undefined, string | undefined] {
   // Nuxt appends the call-site key right after the last argument given.
-  return typeof optionsOrKey === 'string'
-    ? [undefined, optionsOrKey]
-    : [optionsOrKey, autoKey]
+  return typeof optionsOrKey === 'string' ? [undefined, optionsOrKey] : [optionsOrKey, autoKey]
 }
 
 export function useKirbyData<
@@ -87,5 +90,8 @@ export function useKirbyData<
 ): AsyncData<PickFrom<DataT, PickKeys> | DefaultT, NuxtError<ErrorT> | undefined> {
   const [opts = {}, autoKey] = splitAutoKey(arg1, arg2)
 
-  return _useKirbyFetch(path, opts as UseFetchOptions<unknown>, autoKey) as AsyncData<PickFrom<DataT, PickKeys> | DefaultT, NuxtError<ErrorT> | undefined>
+  return _useKirbyFetch(path, opts as UseFetchOptions<unknown>, autoKey) as AsyncData<
+    PickFrom<DataT, PickKeys> | DefaultT,
+    NuxtError<ErrorT> | undefined
+  >
 }

@@ -41,9 +41,15 @@ The official KQL endpoint is `/api/query`. An example request:
         "title": "Trees",
         "text": "Lorem <strong>ipsum</strong> …",
         "images": [
-          { "url": "https://example.com/media/pages/photography/trees/1353177920-1579007734/cheesy-autumn.jpg" },
-          { "url": "https://example.com/media/pages/photography/trees/1940579124-1579007734/last-tree-standing.jpg" },
-          { "url": "https://example.com/media/pages/photography/trees/3506294441-1579007734/monster-trees-in-the-fog.jpg" }
+          {
+            "url": "https://example.com/media/pages/photography/trees/1353177920-1579007734/cheesy-autumn.jpg"
+          },
+          {
+            "url": "https://example.com/media/pages/photography/trees/1940579124-1579007734/last-tree-standing.jpg"
+          },
+          {
+            "url": "https://example.com/media/pages/photography/trees/3506294441-1579007734/monster-trees-in-the-fog.jpg"
+          }
         ]
       },
       {
@@ -51,8 +57,12 @@ The official KQL endpoint is `/api/query`. An example request:
         "title": "Sky",
         "text": "<h1>Dolor sit amet</h1> …",
         "images": [
-          { "url": "https://example.com/media/pages/photography/sky/183363500-1579007734/blood-moon.jpg" },
-          { "url": "https://example.com/media/pages/photography/sky/3904851178-1579007734/coconut-milkyway.jpg" }
+          {
+            "url": "https://example.com/media/pages/photography/sky/183363500-1579007734/blood-moon.jpg"
+          },
+          {
+            "url": "https://example.com/media/pages/photography/sky/3904851178-1579007734/coconut-milkyway.jpg"
+          }
         ]
       }
     ],

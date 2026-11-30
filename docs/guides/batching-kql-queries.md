@@ -14,8 +14,8 @@ const { data } = await useKql({
   select: {
     site: siteQuery,
     articles: articlesQuery,
-    navigation: navigationQuery
-  }
+    navigation: navigationQuery,
+  },
 })
 
 // Access the results of each query

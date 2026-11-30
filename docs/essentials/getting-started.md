@@ -22,8 +22,8 @@ export default defineNuxtConfig({
   modules: ['nuxt-kirby'],
 
   kirby: {
-    auth: 'bearer' // Enable token-based authentication
-  }
+    auth: 'bearer', // Enable token-based authentication
+  },
 })
 ```
 
@@ -49,9 +49,9 @@ const { data } = await useKql({
     title: true,
     children: {
       query: 'site.children',
-      select: ['title', 'url']
-    }
-  }
+      select: ['title', 'url'],
+    },
+  },
 })
 </script>
 
@@ -59,11 +59,7 @@ const { data } = await useKql({
   <div>
     <h1>{{ data?.result?.title }}</h1>
     <nav>
-      <a
-        v-for="page in data?.result?.children"
-        :key="page.url"
-        :href="page.url"
-      >
+      <a v-for="page in data?.result?.children" :key="page.url" :href="page.url">
         {{ page.title }}
       </a>
     </nav>

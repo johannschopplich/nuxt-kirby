@@ -19,7 +19,8 @@ interface KirbySitemapItem {
   }[]
 }
 
-const { data, refresh, error, status, clear } = await useKirbyData<KirbyApiResponse<KirbySitemapItem[]>>('api/__sitemap__')
+const { data, refresh, error, status, clear } =
+  await useKirbyData<KirbyApiResponse<KirbySitemapItem[]>>('api/__sitemap__')
 </script>
 
 <template>
@@ -30,9 +31,7 @@ const { data, refresh, error, status, clear } = await useKirbyData<KirbyApiRespo
       </li>
     </ul>
 
-    <button @click="refresh()">
-      Refresh
-    </button>
+    <button @click="refresh()">Refresh</button>
   </div>
 </template>
 ```
@@ -48,7 +47,7 @@ function useKirbyData<
   DefaultT = undefined,
 >(
   path: MaybeRefOrGetter<string>,
-  opts?: UseKirbyDataOptions<ResT, DataT, PickKeys, DefaultT>
+  opts?: UseKirbyDataOptions<ResT, DataT, PickKeys, DefaultT>,
 ): AsyncData<PickFrom<DataT, PickKeys> | DefaultT, NuxtError<ErrorT> | undefined>
 ```
 

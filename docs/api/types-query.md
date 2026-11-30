@@ -30,41 +30,56 @@ const complex: KirbyQuery = 'site("home").children.sortBy("date", "desc").limit(
 ```ts
 type FunctionOnlyQueryModel = 'collection' | 't' | 'qr'
 
-type AccessibleQueryModel<M extends string = never>
-  = Exclude<KirbyQueryRoot, FunctionOnlyQueryModel> | M
+type AccessibleQueryModel<M extends string = never> =
+  | Exclude<KirbyQueryRoot, FunctionOnlyQueryModel>
+  | M
 
-type CallableQueryModel<M extends string = never>
-  = | Exclude<KirbyQueryRoot, 'model' | 'item' | 'arrayItem' | 'structureItem' | 'block' | 'this'>
-    | M
+type CallableQueryModel<M extends string = never> =
+  | Exclude<KirbyQueryRoot, 'model' | 'item' | 'arrayItem' | 'structureItem' | 'block' | 'this'>
+  | M
 
-type DotNotationQuery<M extends string = never>
-  = | `${AccessibleQueryModel<M>}.${string}`
-    | `${AccessibleQueryModel<M>}?.${string}`
-    | `${AccessibleQueryModel<M>}[${string}`
+type DotNotationQuery<M extends string = never> =
+  | `${AccessibleQueryModel<M>}.${string}`
+  | `${AccessibleQueryModel<M>}?.${string}`
+  | `${AccessibleQueryModel<M>}[${string}`
 
-type FunctionNotationQuery<M extends string = never>
-  = | `${CallableQueryModel<M>}(${string})`
-    | `${CallableQueryModel<M>}(${string})${string}`
+type FunctionNotationQuery<M extends string = never> =
+  | `${CallableQueryModel<M>}(${string})`
+  | `${CallableQueryModel<M>}(${string})${string}`
 
-type QueryOperator
-  = | '??' | '?:' | '?'
-    | '||' | 'OR' | '&&' | 'AND'
-    | '==' | '===' | '!=' | '!==' | '<' | '<=' | '>' | '>='
-    | '+' | '-' | '*' | '/' | '%'
+type QueryOperator =
+  | '??'
+  | '?:'
+  | '?'
+  | '||'
+  | 'OR'
+  | '&&'
+  | 'AND'
+  | '=='
+  | '==='
+  | '!='
+  | '!=='
+  | '<'
+  | '<='
+  | '>'
+  | '>='
+  | '+'
+  | '-'
+  | '*'
+  | '/'
+  | '%'
 
-type OperatorQuery<M extends string = never>
-  = `${AccessibleQueryModel<M>} ${QueryOperator} ${string}`
+type OperatorQuery<M extends string = never> =
+  `${AccessibleQueryModel<M>} ${QueryOperator} ${string}`
 
-export type KirbyQueryChain<M extends string = never>
-  = | DotNotationQuery<M>
-    | FunctionNotationQuery<M>
-    | OperatorQuery<M>
+export type KirbyQueryChain<M extends string = never> =
+  | DotNotationQuery<M>
+  | FunctionNotationQuery<M>
+  | OperatorQuery<M>
 
-export type KirbyQuery<CustomModel extends string = never>
-  = | AccessibleQueryModel<CustomModel>
-    | (string extends KirbyQueryChain<CustomModel>
-      ? never
-      : KirbyQueryChain<CustomModel>)
+export type KirbyQuery<CustomModel extends string = never> =
+  | AccessibleQueryModel<CustomModel>
+  | (string extends KirbyQueryChain<CustomModel> ? never : KirbyQueryChain<CustomModel>)
 ```
 
 ## `KirbyQueryRoot`
@@ -72,21 +87,21 @@ export type KirbyQuery<CustomModel extends string = never>
 The roots a query may open with. `this` is the whole data context, for keys that are not valid identifiers, as in `this["my-key"]`.
 
 ```ts
-export type KirbyQueryRoot<CustomModel extends string = never>
-  = | 'collection'
-    | 'kirby'
-    | 'site'
-    | 'page'
-    | 'user'
-    | 'users'
-    | 'file'
-    | 'model'
-    | 't'
-    | 'qr'
-    | 'item'
-    | 'arrayItem'
-    | 'structureItem'
-    | 'block'
-    | 'this'
-    | CustomModel
+export type KirbyQueryRoot<CustomModel extends string = never> =
+  | 'collection'
+  | 'kirby'
+  | 'site'
+  | 'page'
+  | 'user'
+  | 'users'
+  | 'file'
+  | 'model'
+  | 't'
+  | 'qr'
+  | 'item'
+  | 'arrayItem'
+  | 'structureItem'
+  | 'block'
+  | 'this'
+  | CustomModel
 ```

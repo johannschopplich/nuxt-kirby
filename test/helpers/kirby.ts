@@ -59,10 +59,8 @@ export async function startKirbyStandIn({ delay = 0 } = {}): Promise<KirbyStandI
 
     const chunks: Buffer[] = []
     try {
-      for await (const chunk of request)
-        chunks.push(chunk)
-    }
-    catch {
+      for await (const chunk of request) chunks.push(chunk)
+    } catch {
       return
     }
 
@@ -70,8 +68,7 @@ export async function startKirbyStandIn({ delay = 0 } = {}): Promise<KirbyStandI
     recorded.body = body
     const language = request.headers['x-language'] ?? null
 
-    if (delay)
-      await new Promise(resolve => setTimeout(resolve, delay))
+    if (delay) await new Promise((resolve) => setTimeout(resolve, delay))
 
     if (pathname.endsWith('/reset')) {
       request.socket.destroy()
@@ -125,7 +122,11 @@ export async function startKirbyStandIn({ delay = 0 } = {}): Promise<KirbyStandI
       return
     }
 
-    if (method === 'POST' && pathname === '/base/api/kql' && request.headers['content-type'] === 'application/json') {
+    if (
+      method === 'POST' &&
+      pathname === '/base/api/kql' &&
+      request.headers['content-type'] === 'application/json'
+    ) {
       const { query } = JSON.parse(body) as { query?: string }
 
       if (query === 'fail') {
@@ -134,23 +135,27 @@ export async function startKirbyStandIn({ delay = 0 } = {}): Promise<KirbyStandI
         return
       }
 
-      response.end(JSON.stringify({
-        code: 200,
-        status: 'OK',
-        result: { query, language, requestNumber },
-      }))
+      response.end(
+        JSON.stringify({
+          code: 200,
+          status: 'OK',
+          result: { query, language, requestNumber },
+        }),
+      )
       return
     }
 
-    response.end(JSON.stringify({
-      url,
-      method,
-      body,
-      language,
-      requestNumber,
-    }))
+    response.end(
+      JSON.stringify({
+        url,
+        method,
+        body,
+        language,
+        requestNumber,
+      }),
+    )
   })
-  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve))
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
 
   const host = `127.0.0.1:${(server.address() as AddressInfo).port}`
 
@@ -158,8 +163,9 @@ export async function startKirbyStandIn({ delay = 0 } = {}): Promise<KirbyStandI
     host,
     url: `http://${host}/base`,
     requests,
-    close: () => new Promise<void>((resolve, reject) => server.close(error => error
-      ? reject(error)
-      : resolve())),
+    close: () =>
+      new Promise<void>((resolve, reject) =>
+        server.close((error) => (error ? reject(error) : resolve())),
+      ),
   }
 }

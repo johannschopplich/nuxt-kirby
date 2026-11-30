@@ -29,34 +29,48 @@ describe('useKql', () => {
   })
 
   it('types error as the error data the call names', () => {
-    const { error } = useKql<SiteResponse, KirbyQueryRequest, { message: string }>({ query: 'site' })
+    const { error } = useKql<SiteResponse, KirbyQueryRequest, { message: string }>({
+      query: 'site',
+    })
 
     expectTypeOf(error.value).toEqualTypeOf<NuxtError<{ message: string }> | undefined>()
   })
 
   it('types data as the return type of transform', () => {
-    const { data } = useKql({ query: 'site' }, {
-      transform: (response: SiteResponse) => response.code,
-    })
+    const { data } = useKql(
+      { query: 'site' },
+      {
+        transform: (response: SiteResponse) => response.code,
+      },
+    )
 
     expectTypeOf(data.value).toEqualTypeOf<number | undefined>()
   })
 
   it('types data as the return type of default', () => {
-    const { data } = useKql({ query: 'site' }, {
-      default: () => null,
-    })
+    const { data } = useKql(
+      { query: 'site' },
+      {
+        default: () => null,
+      },
+    )
 
     expectTypeOf(data.value).toEqualTypeOf<KirbyQueryResponse | null>()
   })
 
   it('accepts a ref and a getter as language', () => {
-    expectTypeOf(useKql).toBeCallableWith({ query: 'site' }, {
-      language: ref('de'),
-    })
-    expectTypeOf(useKql).toBeCallableWith({ query: 'site' }, {
-      language: () => 'de',
-    })
+    expectTypeOf(useKql).toBeCallableWith(
+      { query: 'site' },
+      {
+        language: ref('de'),
+      },
+    )
+    expectTypeOf(useKql).toBeCallableWith(
+      { query: 'site' },
+      {
+        language: () => 'de',
+      },
+    )
   })
 
   it('rejects method and body', () => {

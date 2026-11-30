@@ -38,7 +38,7 @@ And send queries in your template:
 ```vue
 <script setup lang="ts">
 const { data, error, status } = await useKql({
-  query: 'site'
+  query: 'site',
 })
 </script>
 
